@@ -26,7 +26,7 @@
   .dots{display:flex;gap:8px}
   .dots button{width:9px;height:9px;border-radius:50%;border:0;background:#c9cfe8;padding:0;cursor:pointer}
   .dots button.on{background:#4F6BF5;width:22px;border-radius:5px}
-  @media (max-width:640px){header{padding:10px 12px}header b{display:none}.title{font-size:14px;padding:10px 12px 0}.stage{padding:10px 12px}footer{padding:10px 12px 14px}}
+  @media (max-width:640px){header{padding:10px 12px}header b{display:none}.title{font-size:14px;padding:10px 12px 0}.stage{padding:10px 12px}footer{padding:10px 12px 14px;gap:10px}.dots{gap:5px}.dots button{width:6px;height:6px}.dots button.on{width:16px}}
 </style>
 </head>
 <body>
@@ -46,13 +46,23 @@
 <script>
   const steps = [
     ["home", "Home — Match jobs or Mock interview, no resume needed"],
+    ["homelogin", "Log in from the header — Apple, Google or a demo account"],
     ["prefs", "Match jobs — job title, years, location, work mode"],
     ["swipe", "Swipe through 10 matching roles"],
-    ["mockinput", "Mock interview from a saved role — job description filled in"],
+    ["detail", "View full job — then Not for me or Interested"],
+    ["picks", "Round done — your picks, not saved yet when signed out"],
+    ["savedlg", "Log in to save → Save your matches"],
+    ["mockjob", "Mock interview from a saved role — job description filled in"],
+    ["mockhome", "Mock interview from Home — paste a job description"],
     ["gate", "Get my questions → Log in first"],
     ["set", "Question set — tap a card to see the answer"],
+    ["setback", "Answer side — Edit or Rewrite with AI"],
+    ["ready", "Start mock interview — ready screen and mic check"],
     ["interview", "Voice mock interview"],
+    ["endconfirm", "End early → back to the question set"],
+    ["results", "Answer every question → score and advice"],
     ["dashboard", "Dashboard — question sets, mock interviews, saved jobs"],
+    ["dashout", "Log out → stays on Dashboard, signed out"],
   ];
   const q = new URLSearchParams(location.search);
   let view = q.get("v") || (innerWidth < 700 ? "m" : "pc");
